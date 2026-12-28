@@ -45,6 +45,9 @@ body{font-family:"IBM Plex Sans Thai",Roboto,system-ui,sans-serif}
 .acc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none}.acc summary::-webkit-details-marker{display:none}
 .acc summary>span{flex:1}.acc summary::after{content:"▾";color:var(--sub);transition:transform .2s}.acc[open] summary::after{transform:rotate(180deg)}
 .acc .mini{padding:8px 16px 12px}.acc .mini>span{padding:4px 0}.acc .mini button{width:100%;margin-top:8px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+dialog:focus{outline:none}
 </style></head><body><main id="app"></main><dialog id="dlg"></dialog><input id="file" type="file" accept=".json" hidden>
 <script>
 const KEY='debtbook-v1',CARDS=['Now','AEON'],$=s=>document.querySelector(s),dlg=$('#dlg');
@@ -57,7 +60,7 @@ const baht=n=>n.toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionD
 const sum=a=>a.reduce((t,i)=>t+Math.round(i.amount*100),0)/100;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const day=s=>new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+const day=s=>!s?'-':new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const kindName={card:'หนี้บัตรเครดิต',person:'หนี้บุคคล',owed:'ลูกหนี้'};
 const tone=p=>p.kind=='owed'?'get':'owe';
 
@@ -87,7 +90,7 @@ function form(html,ok,label='บันทึก'){
  dlg.innerHTML=`<form method="dialog">${html}<p id="err" class="owe"></p><div class="acts"><button type="button" id="no">ยกเลิก</button><button class="main" style="width:auto">${label}</button></div></form>`;
  $('#no').onclick=()=>dlg.close();
  dlg.firstChild.onsubmit=e=>{e.preventDefault();const m=ok(new FormData(e.target));if(m)$('#err').textContent=m;else dlg.close()};
- dlg.showModal();
+ dlg.tabIndex=-1;dlg.showModal();document.activeElement.blur();dlg.focus();
 }
 function profileForm(p){
  const radio=(n,v,t,c)=>`<label><input type="radio" name="${n}" value="${v}" ${c?'checked':''}> ${t}</label>`;
@@ -110,7 +113,7 @@ function profileForm(p){
  dlg.firstChild.onchange=sync;sync();
 }
 function itemForm(p,i){
- form(`<h1>${i?'แก้ไข':'เพิ่ม'}รายการ</h1><label>วันที่<input type="date" name="date" required value="${esc(i?i.date:today())}"></label>
+ form(`<h1>${i?'แก้ไข':'เพิ่ม'}รายการ</h1><label>วันที่<input type="date" name="date" value="${esc(i?i.date:today())}"></label><button type="button" onclick="this.form.date.value=''" style="margin:-8px 0 12px">ล้างวันที่</button>
  <label>ชื่อรายการ<input name="title" required value="${esc(i?.title)}"></label>
  <label>จำนวนเงิน (บาท)<input type="number" name="amount" inputmode="decimal" min="0.01" step="0.01" required value="${i?i.amount:''}"></label>
  ${p.kind=='owed'?`<label>แหล่งที่มาของเงิน<select name="source" required><option value="">เลือกแหล่งเงิน</option>${[...new Set(['เงินหลัก','เงินเที่ยว','เงินรถ',...(i?.source?[i.source]:[])])].map(v=>`<option ${i?.source==v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:''}`,f=>{
@@ -136,7 +139,7 @@ document.addEventListener('click',e=>{
 $('#file').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const n=JSON.parse(await f.text());
-  if(!n.every(p=>kindName[p.kind]&&typeof p.name=='string'&&p.items.every(i=>i.amount>0&&/^\d{4}-\d\d-\d\d$/.test(i.date))))throw 0;
+  if(!n.every(p=>kindName[p.kind]&&typeof p.name=='string'&&p.items.every(i=>i.amount>0&&/^(\d{4}-\d\d-\d\d)?$/.test(i.date))))throw 0;
   form('<h1>นำเข้าข้อมูล?</h1><p>ข้อมูลในเครื่องตอนนี้จะถูกแทนที่ด้วยข้อมูลในไฟล์</p>',()=>{broken=false;open=null;save(n)},'แทนที่')
  }catch(x){alert('ไฟล์สำรองไม่ถูกต้อง')}
 };
