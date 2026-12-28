@@ -1,22 +1,50 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>สมุดหนี้</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#1f4e5f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1976d2"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#eef2f3;--card:#fff;--ink:#16262d;--sub:#5d717a;--brand:#1f4e5f;--owe:#b23a48;--get:#1d7a55;--line:#d5dfe2;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10191d;--card:#1a272d;--ink:#e8eff1;--sub:#9db0b8;--brand:#4b93aa;--owe:#ff8d98;--get:#62d3a2;--line:#2d3f47;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans Thai",sans-serif}
-main{max-width:520px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
-h1{font-size:1.4rem;margin:8px 0}h2{font-size:1rem;margin:24px 0 8px;color:var(--sub)}
-button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
-input:not([type=radio]),select{width:100%;margin-bottom:12px}
-.main{background:var(--brand);border-color:var(--brand);color:#fff;width:100%}.danger{color:var(--owe)}
-.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tot div{background:var(--card);border-radius:14px;padding:14px}.tot b{display:block;font-size:1.35rem;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-bottom:8px;align-items:center}
-.item{background:var(--card);border-bottom:1px solid var(--line);padding:12px}.item .row{margin:0}.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-small{color:var(--sub);display:block}.owe{color:var(--owe)}.get{color:var(--get)}
-dialog{background:var(--card);color:var(--ink);border:0;border-radius:16px;width:min(92vw,420px);padding:20px}dialog::backdrop{background:#0008}
+:root{--bg:#f5f5f5;--card:#fff;--ink:#212121;--sub:#666;--brand:#1976d2;--on:#fff;--owe:#d32f2f;--get:#2e7d32;--line:#c4c4c4;--sh:0 2px 1px -1px #0003,0 1px 1px #00000024,0 1px 3px #0000001f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1e1e1e;--ink:#fff;--sub:#b0b0b0;--brand:#90caf9;--on:#0d1b2a;--owe:#f48fb1;--get:#81c784;--line:#555;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,"Noto Sans Thai",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -16px 16px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;min-height:56px;background:var(--brand);color:var(--on);font-size:1.25rem;font-weight:500;box-shadow:0 2px 4px #0004}
+header button{background:none;box-shadow:none;color:inherit;font-size:1.5rem;padding:0;min-width:44px}
+h1{font-size:1.25rem;font-weight:500;margin:0 0 16px}h2{font-size:.8rem;font-weight:500;letter-spacing:.08em;margin:24px 0 8px;color:var(--sub)}
+button{font:inherit;font-weight:500;min-height:42px;border:0;border-radius:4px;background:var(--card);color:var(--brand);padding:8px 16px;box-shadow:var(--sh);cursor:pointer}
+button:active{filter:brightness(.9)}
+input,select{font:inherit;color:inherit;background:var(--card);min-height:52px;border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+input:not([type=radio]),select{width:100%;margin:4px 0 16px}input:focus,select:focus{outline:2px solid var(--brand);outline-offset:-1px}
+input[type=radio]{accent-color:var(--brand);width:20px;height:20px;vertical-align:middle;min-height:0}
+.main{background:var(--brand);color:var(--on)}
+main>.main,main>p>.main{position:fixed;z-index:2;right:max(16px,calc(50% - 244px));bottom:calc(16px + env(safe-area-inset-bottom));min-height:56px;border-radius:28px;padding:0 24px;box-shadow:0 3px 8px #0006}
+.danger{color:var(--owe)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tot div{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--sh);color:var(--sub)}.tot b{display:block;font-size:1.4rem;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-bottom:8px;align-items:center;color:var(--ink);padding:12px 16px;border-radius:12px}
+.item{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:8px}.item .row{margin:0;padding:0}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.acts button:not(.main){box-shadow:none;background:none}
+small{color:var(--sub);display:block}.owe,.tot b.owe{color:var(--owe)}.get,.tot b.get{color:var(--get)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;width:min(92vw,420px);padding:24px;box-shadow:0 11px 15px #0005}dialog::backdrop{background:#0008}
 label{display:block}fieldset{border:0;padding:0;margin:0 0 12px}[hidden]{display:none!important}
+.acts button[data-a=export],.acts button[data-a=import]{flex:1;min-height:52px;border:2px solid var(--brand)}
+.acts button[data-a=export]{background:var(--brand);color:var(--on)}
+.acts button[data-a=import]{background:var(--card);color:var(--brand)}
+dialog fieldset{display:flex;gap:8px}
+dialog fieldset label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center;line-height:1.3;font-size:.95rem}
+dialog fieldset input[type=radio]{margin:0;flex:none}
+dialog fieldset label:has(:checked){border-color:var(--brand);color:var(--brand)}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 14px center/24px}
+.acts button[data-a=editP],.acts button[data-a=delP]{flex:1;min-height:52px;border:2px solid}
+.acts button[data-a=editP]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.acts button[data-a=delP]{background:var(--card);border-color:var(--owe);color:var(--owe)}
+body{font-family:"IBM Plex Sans Thai",Roboto,system-ui,sans-serif}
+.tot b,header{font-weight:600}
+.row{flex-wrap:wrap}.mini{width:100%;border-top:1px solid var(--line);padding-top:6px;font-size:.85rem;font-weight:400;color:var(--sub)}
+.mini>span{display:flex;justify-content:space-between;gap:12px}.mini span span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mini span span:last-child{flex:none}
+.acc{background:var(--card);border-radius:12px;box-shadow:var(--sh);margin-bottom:8px}
+.acc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none}.acc summary::-webkit-details-marker{display:none}
+.acc summary>span{flex:1}.acc summary::after{content:"▾";color:var(--sub);transition:transform .2s}.acc[open] summary::after{transform:rotate(180deg)}
+.acc .mini{padding:8px 16px 12px}.acc .mini>span{padding:4px 0}.acc .mini button{width:100%;margin-top:8px}
 </style></head><body><main id="app"></main><dialog id="dlg"></dialog><input id="file" type="file" accept=".json" hidden>
 <script>
 const KEY='debtbook-v1',CARDS=['Now','AEON'],$=s=>document.querySelector(s),dlg=$('#dlg');
@@ -30,25 +58,30 @@ const sum=a=>a.reduce((t,i)=>t+Math.round(i.amount*100),0)/100;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const day=s=>new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
-const kindName={card:'ติดบัตรเครดิต',person:'เราติดเขา',owed:'เขาติดเรา'};
+const kindName={card:'หนี้บัตรเครดิต',person:'หนี้บุคคล',owed:'ลูกหนี้'};
 const tone=p=>p.kind=='owed'?'get':'owe';
 
+let order='date-desc';try{order=localStorage.getItem('debtbook-sort')||order}catch(e){}
+const SORTS={'date-desc':'วันที่: ใหม่ → เก่า','date-asc':'วันที่: เก่า → ใหม่','name-asc':'ชื่อ: ก → ฮ, A → Z','name-desc':'ชื่อ: Z → A, ฮ → ก','sum-desc':'ยอดรวม: มาก → น้อย','sum-asc':'ยอดรวม: น้อย → มาก'};
+const last=x=>x.items.reduce((m,i)=>i.date>m?i.date:m,'');
+function compare(a,b){const [by,dir]=order.split('-'),r=by=='name'?a.name.localeCompare(b.name,'th'):by=='sum'?sum(a.items)-sum(b.items):last(a).localeCompare(last(b));return dir=='asc'?r:-r}
+document.addEventListener('change',e=>{if(e.target.id!='sort')return;order=e.target.value;try{localStorage.setItem('debtbook-sort',order)}catch(x){}render()});
 function render(){
  const p=data.find(x=>x.id===open),app=$('#app');
  if(!p){
   const tot=f=>baht(sum(data.filter(f).flatMap(x=>x.items)));
-  app.innerHTML=`<h1>สมุดหนี้</h1><div class="tot"><div>เราติดเขา<b class="owe">${tot(x=>x.kind!='owed')}</b></div><div>เขาติดเรา<b class="get">${tot(x=>x.kind=='owed')}</b></div></div>
-  <p><button class="main" data-a="newP">สร้าง profile</button></p>`+
-  (data.length?Object.keys(kindName).map(k=>{const l=data.filter(x=>x.kind==k);return l.length?`<h2>${kindName[k]}</h2>`+l.map(x=>`<button class="row" data-a="open" data-id="${esc(x.id)}"><span>${esc(x.name)}<small>${x.items.length} รายการ</small></span><b class="${tone(x)}">${baht(sum(x.items))}</b></button>`).join(''):''}).join(''):'<p>ยังไม่มีข้อมูล กด “สร้าง profile” เพื่อเริ่มจด</p>')+
-  `<h2>สำรองข้อมูล</h2><div class="acts" style="justify-content:flex-start"><button data-a="export">สำรองเป็นไฟล์</button><button data-a="import">นำเข้าไฟล์</button></div>`;
+  app.innerHTML=`<header>Debt Record</header><div class="tot"><div>ยอดค้างชำระ<b class="owe">${tot(x=>x.kind!='owed')}</b></div><div>ยอดค้างรับ<b class="get">${tot(x=>x.kind=='owed')}</b></div></div>
+  <p><button class="main" data-a="newP">+ สร้างบัญชี</button></p>`+(data.length?`<label>เรียงลำดับ<select id="sort">${Object.entries(SORTS).map(([v,t])=>`<option value="${v}" ${v==order?'selected':''}>${t}</option>`).join('')}</select></label>`:'')+
+  (data.length?Object.keys(kindName).map(k=>{const l=data.filter(x=>x.kind==k).sort(compare);return l.length?`<h2>${kindName[k]}</h2>`+l.map(x=>`<details class="acc"><summary><span>${esc(x.name)}<small>${x.items.length} รายการ</small></span><b class="${tone(x)}">${baht(sum(x.items))}</b></summary><div class="mini">${[...x.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<span><span>${esc(i.title)}<small>${day(i.date)}${x.kind=='owed'&&i.source?' · แหล่งเงิน: '+esc(i.source):''}</small></span><span>${baht(i.amount)}</span></span>`).join('')||'ยังไม่มีรายการบันทึก'}<button class="main" data-a="open" data-id="${esc(x.id)}">จัดการบัญชี</button></div></details>`).join(''):''}).join(''):'<p>ยังไม่มีข้อมูล กรุณากด “สร้างบัญชี” เพื่อเริ่มบันทึก</p>')+
+  `<h2>การจัดการข้อมูล</h2><div class="acts" style="justify-content:flex-start"><button data-a="export">⬇ สำรองข้อมูล</button><button data-a="import">⬆ นำเข้าข้อมูล</button></div>`;
   return;
  }
- app.innerHTML=`<button data-a="home">กลับ</button><h1>${esc(p.name)}</h1><small>${kindName[p.kind]}</small>
- <div class="tot" style="grid-template-columns:1fr;margin:12px 0"><div>ยอดรวมที่ติด<b class="${tone(p)}">${baht(sum(p.items))}</b></div></div>
- <button class="main" data-a="item">เพิ่มรายการ</button><h2>รายการ</h2>`+
- ([...p.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class="item"><div class="row"><span>${esc(i.title)}<small>${day(i.date)}${p.kind=='owed'?' · เงินจาก '+esc(i.source):''}</small></span><b>${baht(i.amount)}</b></div>
- <div class="acts"><button data-a="item" data-id="${esc(i.id)}">แก้ไข</button><button class="danger" data-a="delI" data-id="${esc(i.id)}">ลบ</button></div></div>`).join('')||'<p>ยังไม่มีรายการ</p>')+
- `<div class="acts" style="margin-top:24px"><button data-a="editP">แก้ไข profile</button><button class="danger" data-a="delP">ลบ profile</button></div>`;
+ app.innerHTML=`<header><button data-a="home" aria-label="กลับ">←</button>${esc(p.name)}</header><small>${kindName[p.kind]}</small>
+ <div class="tot" style="grid-template-columns:1fr;margin:12px 0"><div>ยอดคงค้างรวม<b class="${tone(p)}">${baht(sum(p.items))}</b></div></div>
+ <button class="main" data-a="item">+ เพิ่มรายการ</button><h2>รายการ</h2>`+
+ ([...p.items].sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class="item"><div class="row"><span>${esc(i.title)}<small>${day(i.date)}${p.kind=='owed'?' · แหล่งเงิน: '+esc(i.source):''}</small></span><b>${baht(i.amount)}</b></div>
+ <div class="acts"><button data-a="item" data-id="${esc(i.id)}">แก้ไข</button><button class="danger" data-a="delI" data-id="${esc(i.id)}">ลบ</button></div></div>`).join('')||'<p>ยังไม่มีรายการบันทึก</p>')+
+ `<div class="acts" style="margin-top:24px"><button data-a="editP">✎ แก้ไขบัญชี</button><button class="danger" data-a="delP">✕ ลบบัญชี</button></div>`;
 }
 function form(html,ok,label='บันทึก'){
  dlg.innerHTML=`<form method="dialog">${html}<p id="err" class="owe"></p><div class="acts"><button type="button" id="no">ยกเลิก</button><button class="main" style="width:auto">${label}</button></div></form>`;
@@ -58,16 +91,16 @@ function form(html,ok,label='บันทึก'){
 }
 function profileForm(p){
  const radio=(n,v,t,c)=>`<label><input type="radio" name="${n}" value="${v}" ${c?'checked':''}> ${t}</label>`;
- form(`<h1>${p?'แก้ไข':'สร้าง'} profile</h1>
- <fieldset ${p?'hidden':''}>${radio('side','owe','ติดหนี้คนอื่น',!p||p.kind!='owed')}${radio('side','owed','คนอื่นติดหนี้เรา',p&&p.kind=='owed')}</fieldset>
- <label id="wType" ${p?'hidden':''}>ติดกับ<select name="type"><option value="card">บัตร</option><option value="person" ${p&&p.kind=='person'?'selected':''}>คน</option></select></label>
- <label id="wCard">บัตร<select name="card">${CARDS.map(c=>`<option ${p&&p.name==c?'selected':''}>${c}</option>`).join('')}</select></label>
- <label id="wName">ชื่อคน<input name="name" value="${p&&p.kind!='card'?esc(p.name):''}"></label>`,f=>{
+ form(`<h1>${p?'แก้ไข':'สร้าง'}บัญชี</h1>
+ <fieldset ${p?'hidden':''}>${radio('side','owe','หนี้ที่ต้องชำระ',!p||p.kind!='owed')}${radio('side','owed','เงินให้ผู้อื่นยืม',p&&p.kind=='owed')}</fieldset>
+ <label id="wType" ${p?'hidden':''}>ประเภทเจ้าหนี้<select name="type"><option value="card">บัตรเครดิต</option><option value="person" ${p&&p.kind=='person'?'selected':''}>บุคคล</option></select></label>
+ <label id="wCard">ชื่อบัตร<select name="card">${CARDS.map(c=>`<option ${p&&p.name==c?'selected':''}>${c}</option>`).join('')}</select></label>
+ <label id="wName">ชื่อบุคคล<input name="name" value="${p&&p.kind!='card'?esc(p.name):''}"></label>`,f=>{
   const kind=p?p.kind:f.get('side')=='owed'?'owed':f.get('type');
   const name=(kind=='card'?f.get('card'):f.get('name')).trim();
-  if(!name)return 'กรุณากรอกชื่อ';
+  if(!name)return 'กรุณาระบุชื่อ';
   const dup=data.find(x=>x.kind==kind&&x.name.toLowerCase()==name.toLowerCase()&&x!==p);
-  if(dup){if(p)return 'มี profile นี้อยู่แล้ว';open=dup.id;render();return}
+  if(dup){if(p)return 'มีบัญชีนี้อยู่แล้ว';open=dup.id;render();return}
   const next=copy();
   if(p)next.find(x=>x.id==p.id).name=name;else{open=uid();next.push({id:open,kind,name,items:[]})}
   save(next);
@@ -79,10 +112,10 @@ function profileForm(p){
 function itemForm(p,i){
  form(`<h1>${i?'แก้ไข':'เพิ่ม'}รายการ</h1><label>วันที่<input type="date" name="date" required value="${esc(i?i.date:today())}"></label>
  <label>ชื่อรายการ<input name="title" required value="${esc(i?.title)}"></label>
- <label>จำนวนหนี้ (บาท)<input type="number" name="amount" inputmode="decimal" min="0.01" step="0.01" required value="${i?i.amount:''}"></label>
- ${p.kind=='owed'?`<label>เงินต้นทาง (เอาเงินจากไหนให้ยืม)<input name="source" required value="${esc(i?.source)}"></label>`:''}`,f=>{
+ <label>จำนวนเงิน (บาท)<input type="number" name="amount" inputmode="decimal" min="0.01" step="0.01" required value="${i?i.amount:''}"></label>
+ ${p.kind=='owed'?`<label>แหล่งที่มาของเงิน<select name="source" required><option value="">เลือกแหล่งเงิน</option>${[...new Set(['เงินหลัก','เงินเที่ยว','เงินรถ',...(i?.source?[i.source]:[])])].map(v=>`<option ${i?.source==v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:''}`,f=>{
   const v={id:i?i.id:uid(),date:f.get('date'),title:f.get('title').trim(),amount:Number(f.get('amount')),source:(f.get('source')||'').trim()};
-  if(!v.title||!(v.amount>0)||(p.kind=='owed'&&!v.source))return 'กรุณากรอกให้ครบ';
+  if(!v.title||!(v.amount>0)||(p.kind=='owed'&&!v.source))return 'กรุณากรอกข้อมูลให้ครบถ้วน';
   const next=copy(),q=next.find(x=>x.id==p.id);q.items=q.items.filter(x=>x.id!=v.id).concat(v);save(next);
  });
 }
@@ -94,9 +127,9 @@ document.addEventListener('click',e=>{
  if(a=='newP')profileForm();
  if(a=='editP')profileForm(p);
  if(a=='item')itemForm(p,p.items.find(x=>x.id==id));
- if(a=='delI'){const i=p.items.find(x=>x.id==id),done=p.kind=='owed'?'ได้คืนแล้ว':'จ่ายแล้ว';
-  form(`<h1>ยืนยันว่า${done}?</h1><p>${esc(i.title)} ${baht(i.amount)}<br>รายการนี้จะถูกลบ</p>`,()=>{const next=copy(),q=next.find(x=>x.id==p.id);q.items=q.items.filter(x=>x.id!=id);save(next)},done+' ลบเลย')}
- if(a=='delP')form(`<h1>ลบ ${esc(p.name)}?</h1><p>รายการข้างใน ${p.items.length} รายการ (${baht(sum(p.items))}) จะหายทั้งหมด</p>`,()=>{open=null;save(data.filter(x=>x.id!=p.id))},'ลบ profile');
+ if(a=='delI'){const i=p.items.find(x=>x.id==id),done=p.kind=='owed'?'ได้รับชำระแล้ว':'ชำระแล้ว';
+  form(`<h1>ยืนยันว่า${done}?</h1><p>${esc(i.title)} ${baht(i.amount)}<br>ระบบจะลบรายการนี้</p>`,()=>{const next=copy(),q=next.find(x=>x.id==p.id);q.items=q.items.filter(x=>x.id!=id);save(next)},'ยืนยันและลบ')}
+ if(a=='delP')form(`<h1>ลบ ${esc(p.name)}?</h1><p>รายการข้างใน ${p.items.length} รายการ (${baht(sum(p.items))}) จะถูกลบทั้งหมด</p>`,()=>{open=null;save(data.filter(x=>x.id!=p.id))},'ลบบัญชี');
  if(a=='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));l.download='debt-backup-'+today()+'.json';l.click()}
  if(a=='import')$('#file').click();
 });
